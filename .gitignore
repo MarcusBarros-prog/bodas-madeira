@@ -1,0 +1,3 @@
+.DS_Store
+# intermediários do Blender (a página usa só os .jpg)
+assets/tampa/*.png

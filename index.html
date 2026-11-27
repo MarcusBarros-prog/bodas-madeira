@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4ECE1">
+<title>Para a Stephany</title>
+<style>
+  :root {
+    --creme: #F6EFE5;
+    --bege: #EADFCF;
+    --bege-esc: #D8C7B0;
+    --lavanda: #B7A3DA;
+    --lilas: #DCD0F0;
+    --lilas-claro: #EEE7F8;
+    --ameixa: #3E2F55;
+    --ameixa-suave: #6B5A86;
+    --ouro: #D9A85C;
+    --madeira: #9C6B43;
+    --script: "Snell Roundhand", "Apple Chancery", "Savoye LET", "Brush Script MT", cursive;
+    --serif: "Didot", "Bodoni 72", "Playfair Display", Georgia, serif;
+    --sans: "Avenir Next", "Avenir", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background:
+      radial-gradient(120% 80% at 50% 0%, #FBF7F1 0%, rgba(251,247,241,0) 60%),
+      radial-gradient(90% 70% at 50% 110%, rgba(220,208,240,.55) 0%, rgba(220,208,240,0) 70%),
+      repeating-linear-gradient(0deg, rgba(120,90,60,.018) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(120,90,60,.018) 0 1px, transparent 1px 3px),
+      var(--creme);
+    color: var(--ameixa);
+    font-family: var(--sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #petalas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; height: 100%; }
+  .tela {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(10px, 2.2vh, 24px);
+    padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+    opacity: 0; visibility: hidden; transform: translateY(14px);
+    transition: opacity 1.1s ease, transform 1.1s ease, visibility 0s linear 1.1s;
+    text-align: center;
+  }
+  .tela.ativa { opacity: 1; visibility: visible; transform: none; transition: opacity 1.1s ease, transform 1.1s ease; }
+  .script { font-family: var(--script); font-weight: normal; }
+  .frase {
+    font-family: var(--script); font-size: clamp(26px, 4.4vw, 46px); line-height: 1.25;
+    margin: 0; max-width: 22ch; color: var(--ameixa);
+  }
+  .pequeno { font-family: var(--serif); letter-spacing: .18em; text-transform: uppercase; font-size: clamp(11px, 1.4vw, 14px); color: var(--ameixa-suave); margin: 0; }
+  .dica { font-size: 13px; letter-spacing: .14em; text-transform: lowercase; color: var(--ameixa-suave); margin: 0; animation: pulsa 2.4s ease-in-out infinite; }
+  @keyframes pulsa { 0%,100% { opacity: .35 } 50% { opacity: .9 } }
+  .botao {
+    font-family: var(--serif); font-size: clamp(15px, 1.8vw, 18px); letter-spacing: .08em;
+    color: var(--ameixa); background: rgba(255,255,255,.55);
+    border: 1px solid rgba(62,47,85,.28); border-radius: 999px; padding: 13px 28px; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(62,47,85,.10); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    transition: transform .25s ease, background .25s ease, opacity .8s ease;
+  }
+  .botao:hover { background: rgba(255,255,255,.8); transform: translateY(-1px); }
+  .botao.cheio { background: var(--ameixa); color: var(--creme); border-color: var(--ameixa); }
+  .escondido { opacity: 0 !important; pointer-events: none; }
+
+  /* abertura */
+  #s-abertura h1 { font-family: var(--script); font-weight: normal; font-size: clamp(46px, 9vw, 96px); margin: 0; line-height: 1.05; }
+  #s-abertura .selo {
+    width: clamp(84px, 12vw, 120px); aspect-ratio: 1; border-radius: 50%;
+    background:
+      repeating-radial-gradient(circle at 52% 49%, #E7C89E 0 5px, #D9B07E 5px 7px, #B98B5C 7px 8px),
+      #E2C092;
+    box-shadow: inset 0 0 0 4px #5A3E2A, inset 0 0 0 6px #8A6440, 0 10px 30px rgba(90,62,42,.25);
+    display: grid; place-items: center; color: #FFF6E6; font-family: var(--serif); font-size: clamp(34px, 5vw, 48px);
+    text-shadow: 0 1px 0 rgba(90,62,42,.6);
+  }
+  #s-abertura .som { font-size: 12px; color: var(--ameixa-suave); letter-spacing: .08em; margin: 0; }
+
+  /* anéis */
+  .rodela {
+    position: relative; width: min(94vw, 70vh, 780px); aspect-ratio: 1; cursor: pointer; isolation: isolate;
+    -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 77.5%, transparent 89%);
+            mask-image: radial-gradient(circle closest-side at 50% 50%, #000 77.5%, transparent 89%);
+    transition: transform .4s ease;
+  }
+  .rodela:active { transform: scale(.992); }
+  .rodela-sombra { margin: -5vh 0 -4vh; filter: drop-shadow(0 16px 26px rgba(62,47,85,.22)) drop-shadow(0 2px 4px rgba(62,47,85,.15)); }
+  .rodela img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+  .rodela .brilho {
+    mix-blend-mode: screen; --a: 0;
+    -webkit-mask-image: conic-gradient(from 0deg at 51.27% 50.88%, #000 calc(var(--a) * 361deg - 1deg), transparent calc(var(--a) * 361deg));
+            mask-image: conic-gradient(from 0deg at 51.27% 50.88%, #000 calc(var(--a) * 361deg - 1deg), transparent calc(var(--a) * 361deg));
+  }
+  .rodela .brilho.coracao { -webkit-mask-image: none; mask-image: none; opacity: 0; transition: opacity 1.6s ease; }
+  .legenda {
+    min-height: 3.2em; margin: 0; max-width: 30ch;
+    font-family: var(--serif); font-style: italic; font-size: clamp(17px, 2.3vw, 24px); line-height: 1.4; color: var(--ameixa);
+    transition: opacity .7s ease;
+  }
+  .legenda b { font-style: normal; font-weight: normal; letter-spacing: .12em; font-size: .72em; display: block; color: var(--ameixa-suave); text-transform: uppercase; margin-bottom: 4px; }
+
+  /* caixinha */
+  .palco { position: relative; width: min(94vw, 1100px, calc(62vh * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 60px rgba(62,47,85,.18); background: #E9DDCB; }
+  .palco video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .palco .sobre {
+    position: absolute; left: 0; right: 0; bottom: 7%; padding: 0 6%;
+    font-family: var(--script); font-size: clamp(20px, 3.2vw, 40px); color: #FFF8EE;
+    text-shadow: 0 2px 18px rgba(40,24,12,.55), 0 0 3px rgba(40,24,12,.35);
+    opacity: 0; transition: opacity 1.2s ease;
+  }
+  .corda { display: flex; flex-direction: column; align-items: center; gap: 8px; transition: opacity .8s ease; }
+  .chave { width: clamp(84px, 12vw, 110px); cursor: pointer; transition: transform .55s cubic-bezier(.3,1.5,.5,1); filter: drop-shadow(0 6px 10px rgba(90,62,42,.3)); }
+  .voltas { display: flex; gap: 8px; }
+  .voltas i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--ameixa-suave); transition: background .4s; }
+  .voltas i.ok { background: var(--lavanda); border-color: var(--lavanda); }
+
+  /* fotos */
+  .pilha { position: relative; width: min(80vw, 46vh, 430px); aspect-ratio: 0.86; cursor: pointer; }
+  .polaroid {
+    position: absolute; inset: 0; margin: auto;
+    background: #FBF8F2; padding: 4.2% 4.2% 18%;
+    box-shadow: 0 2px 3px rgba(62,47,85,.08), 0 14px 34px rgba(62,47,85,.16);
+    border-radius: 3px; display: flex; flex-direction: column;
+    transition: transform .9s cubic-bezier(.4,.1,.2,1), opacity .9s ease;
+  }
+  .polaroid .foto { flex: 1; background-size: cover; background-position: center; filter: saturate(.88) contrast(1.02); border-radius: 1px; }
+  .polaroid .cap { position: absolute; left: 0; right: 0; bottom: 3.2%; font-family: var(--script); font-size: clamp(20px, 3vw, 30px); color: #3B3352; }
+  .polaroid.sai { opacity: 0; pointer-events: none; }
+  .fimfotos { position: absolute; inset: 0; display: grid; place-items: center; padding: 10%; font-family: var(--script); font-size: clamp(26px, 3.8vw, 40px); line-height: 1.3; opacity: 0; transition: opacity 1.4s ease; }
+
+  /* carta */
+  .envelope { position: relative; width: min(84vw, 430px); aspect-ratio: 1.55; background: linear-gradient(160deg, #F3E9DA, #E7D8C2); border-radius: 6px; box-shadow: 0 16px 40px rgba(62,47,85,.18); cursor: pointer; overflow: hidden; transition: opacity 1s ease, transform 1s ease; }
+  .envelope::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent 49.6%, rgba(160,130,100,.25) 50%, transparent 50.4%), linear-gradient(to bottom left, transparent 49.6%, rgba(160,130,100,.25) 50%, transparent 50.4%); }
+  .lacre { position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 38% 32%, #CDB8F0, #9A80CF 55%, #7D63B4); box-shadow: 0 4px 10px rgba(62,47,85,.35), inset 0 0 0 3px rgba(255,255,255,.18); display: grid; place-items: center; color: #F7F1FF; font-family: var(--script); font-size: clamp(20px, 3vw, 30px); }
+  .papel {
+    position: absolute; inset: 0; margin: auto; width: min(92vw, 620px); max-height: 86vh; overflow-y: auto;
+    background: #FFFDF8; padding: clamp(22px, 4vw, 48px) clamp(20px, 4vw, 52px);
+    box-shadow: 0 20px 60px rgba(62,47,85,.18); border-radius: 4px; text-align: left;
+    opacity: 0; transform: translateY(20px) scale(.98); transition: opacity 1.2s ease, transform 1.2s ease; pointer-events: none;
+    background-image: radial-gradient(120% 90% at 50% 0%, #FFFEFB 0%, #FBF6EC 70%, #F5EDE0 100%);
+    border-top: 3px solid var(--lilas);
+  }
+  .papel.aberta { opacity: 1; transform: none; pointer-events: auto; }
+  .papel p { font-family: var(--script); font-size: clamp(21px, 2.6vw, 28px); line-height: 1.38; margin: 0 0 .7em; opacity: 0; transform: translateY(6px); transition: opacity 1.4s ease, transform 1.4s ease; }
+  .papel p.vis { opacity: 1; transform: none; }
+  .papel .assina { text-align: right; }
+  .papel .acoes { text-align: center; margin-top: 10px; }
+
+  /* final */
+  #s-final .palco { width: min(94vw, 1000px, calc(54vh * 16 / 9)); }
+  #s-final h1 { font-family: var(--script); font-weight: normal; font-size: clamp(34px, 6vw, 64px); margin: 0; line-height: 1.1; }
+  .acoes { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+  #cinema { position: fixed; inset: 0; z-index: 10; background: #000; display: grid; place-items: center; }
+  #cinema[hidden] { display: none; }
+  #cinema video { width: 100%; height: 100%; object-fit: contain; }
+  #cinema button { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 8px 16px; font-family: var(--sans); cursor: pointer; }
+
+  @media (prefers-reduced-motion: reduce) { .tela { transition: opacity .4s ease; transform: none; } .dica { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="petalas"></canvas>
+<main>
+  <!-- 0 · abertura -->
+  <section id="s-abertura" class="tela ativa" aria-label="Abertura">
+    <div class="selo">5</div>
+    <p class="pequeno">bodas de madeira</p>
+    <h1>Para a Stephany</h1>
+    <p class="pequeno" id="data-hoje">27 · 11 · 2026</p>
+    <button class="botao cheio" id="btn-abrir">abrir ♡</button>
+    <p class="som">liga o som ♪</p>
+  </section>
+
+  <!-- 1 · anéis -->
+  <section id="s-aneis" class="tela" aria-label="Os anéis">
+    <p class="frase">Dizem que a madeira guarda o tempo em anéis.</p>
+    <div class="rodela-sombra"><div class="rodela" id="rodela" role="button" aria-label="Rodela de madeira">
+      <img src="assets/tampa/tampa_base.jpg" alt="Tampa de madeira com anéis de crescimento">
+      <img class="brilho coracao" data-k="0" src="assets/tampa/brilho_coracao.jpg" alt="">
+      <img class="brilho" data-k="1" src="assets/tampa/brilho_1.jpg" alt="">
+      <img class="brilho" data-k="2" src="assets/tampa/brilho_2.jpg" alt="">
+      <img class="brilho" data-k="3" src="assets/tampa/brilho_3.jpg" alt="">
+      <img class="brilho" data-k="4" src="assets/tampa/brilho_4.jpg" alt="">
+      <img class="brilho" data-k="5" src="assets/tampa/brilho_5.jpg" alt="">
+      <img class="brilho" data-k="6" src="assets/tampa/brilho_6.jpg" alt="">
+    </div></div>
+    <p class="legenda" id="legenda"></p>
+    <p class="dica" id="dica-aneis">toque na madeira</p>
+    <button class="botao escondido" id="btn-corda">dar corda na caixinha ♪</button>
+  </section>
+
+  <!-- 2 · caixinha de música -->
+  <section id="s-caixinha" class="tela" aria-label="A caixinha de música">
+    <p class="frase">E toda caixinha guarda a sua música.</p>
+    <div class="palco">
+      <video id="v-abre" src="assets/video/caixinha_abre.mp4" poster="assets/video/caixinha_poster.jpg" playsinline preload="auto"></video>
+      <div class="sobre" id="sobre"></div>
+    </div>
+    <div class="corda" id="corda">
+      <svg class="chave" id="chave" viewBox="0 0 120 120" aria-label="Chave da caixinha" role="button">
+        <defs>
+          <linearGradient id="lat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D9A0"/><stop offset=".55" stop-color="#D2A55E"/><stop offset="1" stop-color="#9C7438"/></linearGradient>
+        </defs>
+        <path d="M60 52 C40 20 12 22 14 44 C16 62 40 62 60 56 C80 62 104 62 106 44 C108 22 80 20 60 52 Z" fill="url(#lat)" stroke="#8A6430" stroke-width="2"/>
+        <circle cx="34" cy="43" r="8" fill="#F6EFE5" opacity=".85"/><circle cx="86" cy="43" r="8" fill="#F6EFE5" opacity=".85"/>
+        <rect x="55" y="54" width="10" height="44" rx="4" fill="url(#lat)" stroke="#8A6430" stroke-width="2"/>
+        <circle cx="60" cy="100" r="9" fill="url(#lat)" stroke="#8A6430" stroke-width="2"/>
+      </svg>
+      <div class="voltas"><i></i><i></i><i></i></div>
+      <p class="dica">gire a chavinha</p>
+    </div>
+    <button class="botao escondido" id="btn-fotos">continuar</button>
+  </section>
+
+  <!-- 3 · fotos -->
+  <section id="s-fotos" class="tela" aria-label="Fotos">
+    <p class="frase" style="max-width:24ch">Este ano, o quinto, nos trouxe a notícia mais linda.</p>
+    <div class="pilha" id="pilha" role="button" aria-label="Fotos, toque para passar">
+      <div class="fimfotos" id="fimfotos"></div>
+    </div>
+    <p class="dica" id="dica-fotos">toque na foto</p>
+    <button class="botao escondido" id="btn-carta">tem uma cartinha pra você</button>
+  </section>
+
+  <!-- 4 · carta -->
+  <section id="s-carta" class="tela" aria-label="Carta">
+    <div class="envelope" id="envelope" role="button" aria-label="Abrir a carta"><div class="lacre">S&amp;M</div></div>
+    <p class="dica" id="dica-carta">toque no lacre</p>
+    <div class="papel" id="papel"></div>
+  </section>
+
+  <!-- 5 · final -->
+  <section id="s-final" class="tela" aria-label="Final">
+    <div class="palco"><video id="v-final" src="assets/video/final.mp4" poster="assets/video/final_poster.jpg" playsinline muted preload="auto"></video></div>
+    <h1>Feliz bodas de madeira, meu amor.</h1>
+    <p class="pequeno">Stephany &amp; Marcus · 27.11.2021 — 27.11.2026</p>
+    <div class="acoes">
+      <button class="botao" id="btn-filme">assistir ao filme</button>
+      <button class="botao" id="btn-denovo">ver de novo</button>
+    </div>
+  </section>
+</main>
+
+<div id="cinema" hidden>
+  <video id="v-filme" src="assets/video/bodas_de_madeira_filme.mp4" controls playsinline preload="none"></video>
+  <button id="btn-fechar">fechar ✕</button>
+</div>
+
+<audio id="a-loop" src="assets/audio/caixinha_loop.wav" loop preload="auto"></audio>
+<audio id="a-corda" src="assets/audio/corda.m4a" preload="auto"></audio>
+<audio id="a-ponte" src="assets/audio/ponte.m4a" preload="auto"></audio>
+<audio id="a-final" src="assets/audio/final.m4a" preload="auto"></audio>
+
+<script>
+/* ===================== TEXTOS (Marcus: edite à vontade) ===================== */
+const TEXTOS = {
+  aneis: [
+    ['27 de novembro de 2021', 'o dia do nosso sim.'],
+    ['1º ano', 'aprendemos a ser “nós”.'],
+    ['2º ano', 'descobri que lar é onde você está.'],
+    ['3º ano', 'rimos das mesmas coisas, sonhamos os mesmos sonhos.'],
+    ['4º ano', 'crescemos juntos, até nos dias difíceis.'],
+    ['5º ano', 'o nosso amor ganhou um coraçãozinho batendo.'],
+  ],
+  depoisDosCinco: ['cinco anos · cinco anéis', 'e a madeira só fica mais forte.'],
+  anelNovo: ['', 'E, bem pertinho da casca, um anel novinho começou a crescer…'],
+  caixinha: [
+    { t: 4.0, fim: 10.0, txt: 'Tem alguém novo chegando para dançar com a gente.' },
+    { t: 11.0, fim: 19.5, txt: 'Cinco anos depois, você continua sendo a minha música preferida.' },
+  ],
+  fotos: [
+    ['6005.jpg', 'nós dois'],
+    ['6022.jpg', 'o nosso amor, crescendo'],
+    ['6011.jpg', 'esperando você'],
+    ['6985.jpg', 'quase lá…'],
+    ['7013-Edit-2.jpg', '3, 2, 1…'],
+    ['7014-Edit-2.jpg', 'é menina!'],
+    ['7018.jpg', 'chuva de rosa'],
+    ['7029.jpg', 'a gente nem acreditava'],
+    ['7038.jpg', 'o abraço mais bonito'],
+    ['7043.jpg', 'você, eu e ela'],
+    ['7059.jpg', 'lágrimas boas'],
+    ['7074.jpg', 'o coração não cabia no peito'],
+    ['7088.jpg', 'nós três'],
+  ],
+  fimFotos: 'Obrigado por esses cinco anos — e por todos os que ainda vamos viver.',
+  carta: [
+    'Stephany,',
+    'Cinco anos atrás, eu prometi te amar todos os dias. Eu só não sabia que seria tão fácil.',
+    'Você transformou dias comuns nas lembranças que eu mais guardo. Cada ano ao seu lado deixou um anel em mim, e cada um deles me fez mais forte.',
+    'Neste quinto ano, você me deu o presente mais lindo: a nossa Sophia. Ver você carregando a nossa filha é ver o nosso amor ganhar forma.',
+    'Dizem que a madeira fica mais bonita com o tempo. Eu sei que é verdade, porque é assim com a gente.',
+    'Obrigado por cada capítulo dessa história. Que venham muitos outros anéis, agora com uma bailarina dançando no meio da sala.',
+    'Feliz bodas de madeira, meu amor.',
+    '— Marcus',
+  ],
+};
+/* =========================================================================== */
+
+const $ = (s) => document.querySelector(s);
+const telas = ['s-abertura', 's-aneis', 's-caixinha', 's-fotos', 's-carta', 's-final'];
+let telaAtual = 's-abertura';
+function mostrar(id) {
+  $('#' + telaAtual).classList.remove('ativa');
+  setTimeout(() => $('#' + id).classList.add('ativa'), 350);
+  telaAtual = id;
+}
+
+/* ---------- áudio ---------- */
+const aLoop = $('#a-loop'), aCorda = $('#a-corda'), aPonte = $('#a-ponte'), aFinal = $('#a-final');
+let ctx = null;
+function audioCtx() {
+  if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; } }
+  if (ctx && ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+function sino(freq, vol = 0.16, dur = 2.8) {
+  const c = audioCtx(); if (!c) return;
+  const t = c.currentTime;
+  const out = c.createGain(); out.gain.value = vol; out.connect(c.destination);
+  [[1, 1, dur], [2.0, .22, dur * .6], [3.01, .12, dur * .4], [5.4, .05, dur * .2]].forEach(([m, a, d]) => {
+    const o = c.createOscillator(); const g = c.createGain();
+    o.type = 'sine'; o.frequency.value = freq * m;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(a, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .05);
+  });
+}
+const fades = new Map();
+function volumeAte(el, alvo, ms = 900, pausarNoFim = false) {
+  clearInterval(fades.get(el));
+  const ini = el.volume, t0 = performance.now();
+  const id = setInterval(() => {
+    const u = Math.min(1, (performance.now() - t0) / ms);
+    try { el.volume = ini + (alvo - ini) * u; } catch (e) {}
+    if (u >= 1) { clearInterval(id); if (pausarNoFim && alvo === 0) el.pause(); }
+  }, 30);
+  fades.set(el, id);
+}
+function tocar(el, vol = 1) { try { el.volume = vol; } catch (e) {} const p = el.play(); if (p) p.catch(() => {}); }
+function retomarLoop(vol = 0.5) { if (aLoop.paused) { try { aLoop.volume = 0; } catch (e) {} tocar(aLoop, 0); } volumeAte(aLoop, vol, 1600); }
+
+/* ---------- pétalas caindo ---------- */
+(function petalas() {
+  const cv = $('#petalas'), g = cv.getContext('2d');
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, DPR, ps = [];
+  const cores = ['#DCD0F0', '#C9B6EA', '#F4DCE4', '#FFFFFF', '#E9DDCB', '#B7A3DA'];
+  function tam() { DPR = Math.min(2, devicePixelRatio || 1); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; }
+  function nova(topo) {
+    return { x: Math.random() * W, y: topo ? -20 * DPR : Math.random() * H, r: (3 + Math.random() * 5) * DPR, vy: (0.18 + Math.random() * 0.35) * DPR, vx: (Math.random() - .5) * .25 * DPR,
+      a: Math.random() * 6.28, va: (Math.random() - .5) * .02, f: Math.random() < .35, c: cores[(Math.random() * cores.length) | 0], o: .35 + Math.random() * .4, fase: Math.random() * 6.28 };
+  }
+  tam(); addEventListener('resize', tam);
+  const N = reduz ? 0 : Math.round(Math.min(34, innerWidth / 30));
+  for (let i = 0; i < N; i++) ps.push(nova(false));
+  function flor(p) {
+    g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.globalAlpha = p.o; g.fillStyle = p.c;
+    if (p.f) {
+      for (let k = 0; k < 5; k++) { g.rotate(1.2566); g.beginPath(); g.ellipse(p.r * .55, 0, p.r * .55, p.r * .32, 0, 0, 6.283); g.fill(); }
+      g.fillStyle = '#E9C982'; g.beginPath(); g.arc(0, 0, p.r * .22, 0, 6.283); g.fill();
+    } else { g.beginPath(); g.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.283); g.fill(); }
+    g.restore();
+  }
+  function loop(t) {
+    g.clearRect(0, 0, W, H);
+    for (const p of ps) {
+      p.y += p.vy; p.x += p.vx + Math.sin(t / 1400 + p.fase) * .25 * DPR; p.a += p.va;
+      if (p.y > H + 20 * DPR) Object.assign(p, nova(true));
+      flor(p);
+    }
+    requestAnimationFrame(loop);
+  }
+  if (N) requestAnimationFrame(loop);
+})();
+
+/* ---------- 0 · abertura ---------- */
+$('#btn-abrir').addEventListener('click', () => {
+  audioCtx();
+  tocar(aLoop, 0); volumeAte(aLoop, 0.5, 2500);
+  [aCorda, aPonte, aFinal].forEach((a) => a.load());
+  mostrar('s-aneis');
+});
+
+/* ---------- 1 · anéis ---------- */
+const camadas = [...document.querySelectorAll('.rodela .brilho')];
+const NOTAS = [1174.66, 1318.51, 1479.98, 1760.0, 1975.53, 2349.32];
+const legenda = $('#legenda');
+function escreve(el, [t, txt]) {
+  el.style.opacity = 0;
+  setTimeout(() => { el.innerHTML = (t ? '<b>' + t + '</b>' : '') + txt; el.style.opacity = 1; }, 450);
+}
+function varre(el, ate = 1, ms = 1800) {
+  return new Promise((ok) => {
+    const t0 = performance.now(), ini = parseFloat(el.style.getPropertyValue('--a')) || 0;
+    function passo(now) {
+      const u = Math.min(1, (now - t0) / ms);
+      const e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      el.style.setProperty('--a', (ini + (ate - ini) * e).toFixed(4));
+      if (u < 1) requestAnimationFrame(passo); else ok();
+    }
+    requestAnimationFrame(passo);
+  });
+}
+let passoAnel = 0, ocupado = false;
+$('#rodela').addEventListener('click', async () => {
+  if (ocupado || passoAnel > 5) return;
+  ocupado = true;
+  $('#dica-aneis').classList.add('escondido');
+  sino(NOTAS[passoAnel]);
+  escreve(legenda, TEXTOS.aneis[passoAnel]);
+  if (passoAnel === 0) { camadas[0].style.opacity = 1; await new Promise((r) => setTimeout(r, 1500)); }
+  else { await varre(camadas[passoAnel], 1, 1800); }
+  passoAnel++;
+  ocupado = false;
+  if (passoAnel === 6) depoisDosCinco();
+  else setTimeout(() => { if (!ocupado) $('#dica-aneis').classList.remove('escondido'); }, 2600);
+});
+async function depoisDosCinco() {
+  ocupado = true;
+  await new Promise((r) => setTimeout(r, 2200));
+  escreve(legenda, TEXTOS.depoisDosCinco);
+  await new Promise((r) => setTimeout(r, 3600));
+  escreve(legenda, TEXTOS.anelNovo);
+  sino(2349.32, .1, 4); setTimeout(() => sino(2793.83, .07, 4), 700);
+  await varre(camadas[6], 0.66, 4200);
+  setTimeout(() => $('#btn-corda').classList.remove('escondido'), 600);
+}
+$('#btn-corda').addEventListener('click', () => mostrar('s-caixinha'));
+
+/* ---------- 2 · caixinha ---------- */
+const vAbre = $('#v-abre'), sobre = $('#sobre');
+let voltas = 0;
+$('#chave').addEventListener('click', () => {
+  if (voltas >= 3) return;
+  voltas++;
+  $('#chave').style.transform = `rotate(${voltas * 120}deg)`;
+  document.querySelectorAll('.voltas i')[voltas - 1].classList.add('ok');
+  try { aCorda.currentTime = 0; } catch (e) {}
+  tocar(aCorda, 0.9);
+  if (voltas === 3) {
+    volumeAte(aLoop, 0, 900, true);
+    setTimeout(() => {
+      $('#corda').classList.add('escondido');
+      try { vAbre.currentTime = 0; } catch (e) {}
+      const p = vAbre.play(); if (p) p.catch(() => {});
+    }, 900);
+  }
+});
+let ultimoTexto = -1;
+vAbre.addEventListener('timeupdate', () => {
+  const t = vAbre.currentTime;
+  const i = TEXTOS.caixinha.findIndex((x) => t >= x.t && t < x.fim);
+  if (i !== ultimoTexto) {
+    ultimoTexto = i;
+    sobre.style.opacity = 0;
+    if (i >= 0) setTimeout(() => { sobre.textContent = TEXTOS.caixinha[i].txt; sobre.style.opacity = 1; }, 600);
+  }
+});
+vAbre.addEventListener('ended', () => {
+  sobre.style.opacity = 0;
+  $('#btn-fotos').classList.remove('escondido');
+  retomarLoop(0.4);
+});
+$('#btn-fotos').addEventListener('click', () => {
+  volumeAte(aLoop, 0, 1200, true);
+  setTimeout(() => tocar(aPonte, 0.95), 700);
+  mostrar('s-fotos');
+});
+aPonte.addEventListener('ended', () => retomarLoop(0.45));
+
+/* ---------- 3 · fotos ---------- */
+const pilha = $('#pilha');
+const cartas = TEXTOS.fotos.map(([arq, cap], i) => {
+  const d = document.createElement('div');
+  d.className = 'polaroid';
+  const rot = (i % 2 ? 1 : -1) * (1.5 + (i * 37 % 5));
+  d.style.transform = `rotate(${rot}deg)`;
+  d.style.zIndex = 100 - i;
+  d.innerHTML = `<div class="foto" style="background-image:url('assets/fotos/${arq}')"></div><div class="cap">${cap}</div>`;
+  pilha.appendChild(d);
+  return d;
+});
+$('#fimfotos').textContent = TEXTOS.fimFotos;
+let fotoAtual = 0;
+pilha.addEventListener('click', () => {
+  if (fotoAtual >= cartas.length) return;
+  const c = cartas[fotoAtual];
+  const lado = fotoAtual % 2 ? 1 : -1;
+  c.style.transform = `translate(${lado * 120}%, -12%) rotate(${lado * 24}deg)`;
+  c.classList.add('sai');
+  fotoAtual++;
+  $('#dica-fotos').classList.add('escondido');
+  if (fotoAtual === cartas.length) {
+    setTimeout(() => { $('#fimfotos').style.opacity = 1; }, 500);
+    setTimeout(() => $('#btn-carta').classList.remove('escondido'), 2600);
+  }
+});
+$('#btn-carta').addEventListener('click', () => { volumeAte(aPonte, 0, 1500, true); retomarLoop(0.32); mostrar('s-carta'); });
+
+/* ---------- 4 · carta ---------- */
+const papel = $('#papel');
+TEXTOS.carta.forEach((t, i) => {
+  const p = document.createElement('p');
+  p.textContent = t;
+  if (i === TEXTOS.carta.length - 1) p.className = 'assina';
+  papel.appendChild(p);
+});
+const acoesCarta = document.createElement('div');
+acoesCarta.className = 'acoes escondido';
+acoesCarta.innerHTML = '<button class="botao cheio" id="btn-final">uma última coisa ♡</button>';
+papel.appendChild(acoesCarta);
+$('#envelope').addEventListener('click', () => {
+  $('#envelope').style.opacity = 0; $('#envelope').style.transform = 'translateY(30px) scale(.95)';
+  $('#dica-carta').classList.add('escondido');
+  sino(1174.66, .1, 3);
+  setTimeout(() => {
+    papel.classList.add('aberta');
+    [...papel.querySelectorAll('p')].forEach((p, i) => setTimeout(() => { p.classList.add('vis'); p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 900 + i * 2300));
+    setTimeout(() => acoesCarta.classList.remove('escondido'), 900 + TEXTOS.carta.length * 2300);
+  }, 700);
+});
+papel.addEventListener('click', (e) => {
+  if (e.target.id !== 'btn-final') return;
+  volumeAte(aLoop, 0, 1500, true);
+  setTimeout(() => { tocar(aFinal, 1); const v = $('#v-final'); try { v.currentTime = 0; } catch (er) {} const p = v.play(); if (p) p.catch(() => {}); }, 900);
+  mostrar('s-final');
+});
+
+/* ---------- 5 · final ---------- */
+$('#btn-filme').addEventListener('click', () => {
+  [aLoop, aFinal, aPonte].forEach((a) => a.pause());
+  $('#cinema').hidden = false;
+  const v = $('#v-filme');
+  try { v.currentTime = 0; } catch (e) {}
+  const p = v.play(); if (p) p.catch(() => {});
+});
+$('#btn-fechar').addEventListener('click', () => { const v = $('#v-filme'); v.pause(); $('#cinema').hidden = true; });
+$('#btn-denovo').addEventListener('click', () => location.reload());
+
+/* atalhos para apresentar no notebook: espaço/enter = tocar no elemento da tela */
+addEventListener('keydown', (e) => {
+  if (e.key !== ' ' && e.key !== 'Enter') return;
+  e.preventDefault();
+  const alvo = {
+    's-abertura': '#btn-abrir',
+    's-aneis': passoAnel < 6 ? '#rodela' : '#btn-corda',
+    's-caixinha': voltas < 3 ? '#chave' : '#btn-fotos',
+    's-fotos': fotoAtual < cartas.length ? '#pilha' : '#btn-carta',
+    's-carta': papel.classList.contains('aberta') ? '#btn-final' : '#envelope',
+  }[telaAtual];
+  const el = alvo && $(alvo);
+  if (el && !el.classList.contains('escondido')) el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+});
+</script>
+</body>
+</html>
